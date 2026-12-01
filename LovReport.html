@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Archive</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:'Nunito',sans-serif;
+ background:linear-gradient(145deg,#d9eeff,#e7dcff,#d8eaff);
+ color:#344c79;
+ min-height:100vh;
+ overflow-x:hidden
+}
+body:before{
+ content:"";
+ position:fixed;inset:0;pointer-events:none;
+ background-image:radial-gradient(#fff 1.2px,transparent 1.2px);
+ background-size:23px 23px;opacity:.4
+}
+.wrap{max-width:700px;margin:auto;padding:20px 16px 50px}
+.top{
+ display:flex;justify-content:space-between;align-items:center;
+ font-family:'Space Grotesk',sans-serif;font-size:12px;
+ letter-spacing:2px;color:#6684b9
+}
+.tag{
+ border:1px solid #b5caff;background:#ffffff80;
+ border-radius:30px;padding:8px 12px
+}
+.card{
+ margin-top:24px;background:#ffffffb8;
+ border:1px solid #fff;border-radius:28px;
+ padding:26px 22px;box-shadow:0 15px 45px #8ba9d230;
+ backdrop-filter:blur(10px)
+}
+h1{
+ font-family:'Space Grotesk',sans-serif;
+ font-size:clamp(32px,8vw,48px);
+ line-height:1.08;margin:12px 0;color:#526ba6
+}
+h2{font-size:22px;color:#596fa6}
+p{line-height:1.7}
+.hero{text-align:center;padding:22px 5px 10px}
+.hero-icon{font-size:54px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.small{font-size:13px;color:#7185aa}
+button{
+ border:0;cursor:pointer;font-family:inherit;font-weight:800;
+ transition:.2s;letter-spacing:.3px
+}
+button:hover{transform:translateY(-2px)}
+.primary{
+ background:linear-gradient(100deg,#84baff,#b7a0ff);
+ color:white;border-radius:18px;padding:15px 20px;
+ width:100%;font-size:16px;box-shadow:0 7px 20px #9bafff40
+}
+.secondary{
+ background:#fff;color:#6078aa;border:1px solid #d6e2ff;
+ border-radius:14px;padding:12px
+}
+.options{display:grid;gap:12px;margin:20px 0}
+.option{
+ padding:15px;text-align:left;border-radius:17px;
+ background:#fff;border:2px solid #e3e9ff;color:#566c9e;
+ font-size:15px;font-weight:700;line-height:1.5
+}
+.option.selected{
+ background:#e7edff;border-color:#8faeff;
+ color:#435d9c;box-shadow:0 5px 15px #a8baff30
+}
+.progress-bg{
+ height:9px;border-radius:20px;background:#e4eaff;overflow:hidden
+}
+.progress{
+ height:100%;width:0;background:linear-gradient(90deg,#8dbdff,#b49aff);
+ border-radius:20px;transition:.3s
+}
+.row{display:flex;gap:12px;margin-top:20px}
+.row button{flex:1}
+.hide{display:none!important}
+.decor{
+ position:absolute;opacity:.65;font-size:24px;
+ animation:float 4s ease-in-out infinite
+}
+input{
+ width:100%;padding:13px;border:1px solid #d5e2ff;
+ border-radius:15px;font-family:inherit;font-size:16px;
+ margin:8px 0;background:white;color:#526ba6
+}
+.result-score{
+ font-family:'Space Grotesk',sans-serif;font-size:64px;
+ font-weight:700;color:#759bdf;text-align:center
+}
+.bar{
+ height:10px;background:#e6eaff;border-radius:30px;overflow:hidden
+}
+.bar div{
+ height:100%;background:linear-gradient(90deg,#91c5ff,#b7a2ff);
+ border-radius:30px
+}
+.result-box{
+ background:#f7f9ff;border:1px solid #e1e9ff;
+ padding:16px;border-radius:18px;margin:13px 0
+}
+footer{text-align:center;font-size:12px;color:#8799bb;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <span>✦ OUR LOVE ARCHIVE</span>
+  <span class="tag">Y2K · 2000s</span>
+ </div>
+
+ <div id="app"></div>
+
+ <footer>made with little stars & a little curiosity ✦</footer>
+</div>
+
+<script>
+const questions=[
+ {d:0,t:"Saat pasanganmu sedang bad mood, apa yang paling kamu lakukan?",o:["Menemani dan mendengarkan ceritanya","Memberi waktu sendiri dahulu","Mencoba menghibur dengan candaan","Langsung membantu mencari solusi"]},
+ {d:1,t:"Kalau terjadi kesalahpahaman, bagaimana kamu menghadapinya?",o:["Membahasnya langsung dengan tenang","Menunggu emosi mereda","Mencoba memahami sudut pandangnya","Memerlukan waktu sebelum membicarakannya"]},
+ {d:0,t:"Bentuk perhatian yang paling berarti bagimu adalah...",o:["Kata-kata yang menenangkan","Waktu bersama","Tindakan nyata dan bantuan","Hal kecil yang diingat"]},
+ {d:1,t:"Ketika sedang kesal pada pasangan, kamu cenderung...",o:["Mengungkapkan perasaan dengan jujur","Diam sampai merasa tenang","Berusaha tetap berkomunikasi","Memikirkan masalahnya sendiri dahulu"]},
+ {d:2,t:"Seberapa penting waktu pribadi ketika sedang menjalin hubungan?",o:["Sangat penting, aku butuh ruang sendiri","Penting, tetapi tetap ingin sering bersama","Seimbang antara sendiri dan bersama","Aku lebih suka melakukan banyak hal bersama"]},
+ {d:2,t:"Menurutmu, kepercayaan dalam hubungan dibangun melalui...",o:["Kejujuran dan keterbukaan","Konsistensi tindakan","Menghargai batasan masing-masing","Komunikasi dan saling memahami"]},
+ {d:0,t:"Ketika pasangan sedang bercerita, kamu lebih sering...",o:["Mendengarkan sampai selesai","Memberi pendapat dan solusi","Menanyakan lebih lanjut agar paham","Menemani tanpa harus banyak bicara"]},
+ {d:3,t:"Bagaimana kamu ingin menghabiskan waktu bersama?",o:["Pergi dan mencoba hal baru","Menonton atau bersantai di rumah","Mengobrol lama tentang banyak hal","Melakukan aktivitas masing-masing sambil bersama"]},
+ {d:1,t:"Jika pasangan mengatakan sesuatu yang menyakitkan...",o:["Langsung menjelaskan perasaanku","Menenangkan diri dahulu","Memastikan apakah ia memang bermaksud demikian","Membicarakannya setelah siap"]},
+ {d:2,t:"Apa yang menurutmu penting dalam menjaga batasan hubungan?",o:["Menghormati privasi masing-masing","Membicarakan batasan dengan jelas","Memastikan keduanya merasa nyaman","Mampu berkata tidak tanpa merasa bersalah"]},
+ {d:0,t:"Bagaimana kamu biasanya menunjukkan rasa sayang?",o:["Mengatakan secara langsung","Memberikan perhatian kecil","Meluangkan waktu","Membantu ketika dibutuhkan"]},
+ {d:3,t:"Jika kalian memiliki hobi yang berbeda...",o:["Mencoba hobi pasangan sesekali","Tetap punya hobi masing-masing","Mencari aktivitas yang sama","Mendukung meskipun tidak ikut"]},
+ {d:1,t:"Saat jadwal kalian sama-sama sibuk...",o:["Menyempatkan komunikasi singkat","Menyesuaikan waktu ketika memungkinkan","Tidak masalah jika jarang bertemu sementara","Membuat rencana waktu bersama"]},
+ {d:0,t:"Menurutmu, kejujuran itu berarti...",o:["Mengatakan semuanya secara terbuka","Jujur tetapi tetap mempertimbangkan perasaan","Membicarakan hal penting tanpa menyembunyikan","Tidak berbohong dan menjaga kepercayaan"]},
+ {d:1,t:"Jika kebutuhan kalian berbeda, kamu akan...",o:["Mencari jalan tengah","Menjelaskan apa yang aku butuhkan","Mencoba memahami kebutuhannya","Mencari kompromi yang adil"]},
+ {d:3,t:"Kenangan seperti apa yang paling berkesan bagimu?",o:["Momen sederhana sehari-hari","Petualangan yang tidak direncanakan","Obrolan yang sangat berarti","Momen ketika saling membantu"]},
+ {d:3,t:"Ketika membayangkan masa depan, kamu...",o:["Memiliki gambaran yang cukup jelas","Menjalani proses dan melihat nanti","Membuat rencana bersama secara bertahap","Fokus pada perkembangan diri dahulu"]},
+ {d:2,t:"Apa yang membuatmu merasa aman dalam hubungan?",o:["Bisa menjadi diri sendiri","Tidak takut mengungkapkan perasaan","Dihargai dan dipercaya","Komunikasi yang konsisten"]},
+ {d:3,t:"Bagaimana kamu memandang perubahan pada pasangan?",o:["Perubahan adalah bagian dari pertumbuhan","Perlu saling menyesuaikan","Mendukung selama perubahan itu baik","Belajar mengenal pasangan lagi"]},
+ {d:3,t:"Menurutmu, hubungan yang sehat adalah hubungan yang...",o:["Saling mendukung untuk berkembang","Saling menghargai dan percaya","Bisa menghadapi masalah bersama","Tetap memiliki identitas masing-masing"]}
+];
+
+const dimensions=[
+ "Emotional support",
+ "Communication",
+ "Trust & boundaries",
+ "Lifestyle & growth"
+];
+
+const app=document.getElementById("app");
+let answers=[];
+let index=0;
+let partnerName="";
+let mode="first";
+
+function readPayload(){
+ try{
+  if(!location.hash.startsWith("#p="))return null;
+  const s=location.hash.slice(3);
+  return JSON.parse(decodeURIComponent(escape(atob(s))));
+ }catch(e){return null}
+}
+const payload=readPayload();
+
+function landing(){
+ mode=payload?"second":"first";
+ app.innerHTML=`
+ <div class="card hero">
+  <div class="hero-icon">☁️💿</div>
+  <div style="font-size:13px;letter-spacing:3px;color:#8a9dc7">A LITTLE TEST FOR TWO</div>
+  <h1>Our Love<br>Archive</h1>
+  <p>Twenty little questions, two perspectives, and a story about how you understand each other.</p>
+  <div style="font-size:28px;margin:20px">✦ ♡ ✧ ☾</div>
+  <p class="small">${payload?"You have a shared archive link!":"A little space to discover how two people think, feel and grow together."}</p>
+  <button class="primary" onclick="begin()"> ${payload?"START YOUR SIDE ♡":"CREATE YOUR ARCHIVE ♡"} </button>
+ </div>`;
+}
+
+function begin(){
+ answers=[];
+ index=0;
+ quiz();
+}
+
+function quiz(){
+ const q=questions[index];
+ app.innerHTML=`
+ <div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <span class="tag">QUESTION ${index+1} / 20</span>
+   <span>✦ ♡</span>
+  </div>
+  <div style="margin:20px 0 8px" class="progress-bg">
+   <div class="progress" style="width:${(index+1)/20*100}%"></div>
+  </div>
+  <div class="small">Archive entry · ${dimensions[q.d]}</div>
+  <h2>${q.t}</h2>
+  <div class="options">
+   ${q.o.map((x,i)=>`<button class="option ${answers[index]===i?"selected":""}" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${x}</button>`).join("")}
+  </div>
+  <div class="row">
+   <button class="secondary" onclick="prev()" ${index===0?"disabled":""}>← BACK</button>
+   <button class="primary" onclick="next()">${index===19?"FINISH ✦":"NEXT →"}</button>
+  </div>
+ </div>`;
+}
+
+function choose(i){answers[index]=i;quiz();}
+function prev(){if(index>0){index--;quiz();}}
+function next(){
+ if(answers[index]===undefined){
+  alert("Pilih salah satu jawaban dulu ya ♡");
+  return;
+ }
+ if(index<19){index++;quiz();}
+ else finish();
+}
+
+function finish(){
+ if(mode==="first"){
+  const data={a:answers};
+  const enc=btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  const url=location.href.split("#")[0]+"#p="+enc;
+  app.innerHTML=`
+  <div class="card hero">
+   <div class="hero-icon">💌</div>
+   <h1>Your side<br>is saved!</h1>
+   <p>Now share this link with your partner. They will answer the same questions without seeing your answers.</p>
+   <input id="link" value="${url.replace(/"/g,'&quot;')}" readonly>
+   <button class="primary" onclick="copyLink()">COPY YOUR LINK ♡</button>
+   <p class="small">Your answers are encoded inside this link. Anyone with the link may be able to decode them, so don't use private information.</p>
+   <button class="secondary" style="width:100%" onclick="location.href=location.href.split('#')[0]">START OVER</button>
+  </div>`;
+ }else{
+  results();
+ }
+}
+function copyLink(){
+ const inp=document.getElementById("link");
+ inp.select();
+ inp.setSelectionRange(0,inp.value.length);
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(inp.value).then(()=>alert("Link copied! Share it with your partner ♡")).catch(()=>{document.execCommand("copy");alert("Link copied! ♡")});
+ }else{
+  document.execCommand("copy");
+  alert("Link copied! ♡");
+ }
+}
+
+function results(){
+ const a=payload.a;
+ const b=answers;
+ let sums=[0,0,0,0],counts=[0,0,0,0];
+ questions.forEach((q,i)=>{
+  const diff=Math.abs(a[i]-b[i]);
+  const score=100-(diff*25);
+  sums[q.d]+=score;
+  counts[q.d]++;
+ });
+ let dimScores=sums.map((s,i)=>counts[i]?Math.round(s/counts[i]):0);
+ let overall=Math.round(dimScores.reduce((x,y)=>x+y,0)/4);
+ let label=overall>=85?"Strong understanding":overall>=70?"Growing harmony":overall>=50?"Different perspectives":"Unique perspectives";
+
+ const comments=[
+  ["You seem to have a promising way of understanding each other's emotional needs.","Try to keep listening even when feelings are expressed differently."],
+  ["You have some communication habits that may work well together.","Remember that clarity and patience can help when misunderstandings happen."],
+  ["You may have a good foundation for respecting each other's comfort and boundaries.","Keep discussing trust and privacy so both sides feel respected."],
+  ["Your lifestyle and growth perspectives may connect in interesting ways.","Make room for shared experiences as well as personal interests."]
+ ];
+
+ app.innerHTML=`
+ <div class="card">
+  <div class="hero">
+   <div class="hero-icon">💿💙</div>
+   <div class="small">TWO ANSWERS · ONE ARCHIVE</div>
+   <h1>Your<br>Archive Result</h1>
+   <div class="result-score">${overall}%</div>
+   <h2 style="text-align:center">${label}</h2>
+   <p>Not a measure of how much you love each other. Just a little reflection of how your perspectives relate.</p>
+  </div>
+  <h2>✦ Your perspective map</h2>
+  ${dimensions.map((d,i)=>`
+   <div style="margin:20px 0">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-weight:800">
+     <span>${d}</span><span>${dimScores[i]}%</span>
+    </div>
+    <div class="bar"><div style="width:${dimScores[i]}%"></div></div>
+   </div>`).join("")}
+  <h2>♡ What these numbers mean</h2>
+  ${dimensions.map((d,i)=>`
+   <div class="result-box">
+    <strong>${d}</strong>
+    <p>${dimScores[i]>=80?comments[i][0]:comments[i][1]}</p>
+   </div>`).join("")}
+  <div class="result-box">
+   <h2>✧ A little reminder</h2>
+   <p>Having similar answers doesn't guarantee a perfect relationship, and having different answers doesn't mean you are incompatible. What matters is how you communicate, respect each other's boundaries, and respond to differences.</p>
+  </div>
+  <button class="primary" onclick="window.print()">SAVE / PRINT RESULT ♡</button>
+  <button class="secondary" style="width:100%;margin-top:12px" onclick="location.href=location.href.split('#')[0]">MAKE A NEW ARCHIVE</button>
+ </div>`;
+}
+
+if(payload && Array.isArray(payload.a) && payload.a.length===20){
+ mode="second";
+}else{
+ mode="first";
+}
+landing();
+</script>
+</body>
+</html>
